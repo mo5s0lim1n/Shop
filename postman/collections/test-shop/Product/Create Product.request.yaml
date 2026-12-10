@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:8080/api/products
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Arduino Uno R3\",\r
+
+    \  \"description\": \"Microcontroller board\",\r
+
+    \  \"sku\": \"ARD-UNO-001\",\r
+
+    \  \"price\": 350.00,\r
+
+    \  \"stockQuantity\": 20,\r
+
+    \  \"categoryId\": 1,\r
+
+    \  \"imageUrl\": \"https://example.com/arduino.jpg\"\r
+
+    }"
+order: 3344

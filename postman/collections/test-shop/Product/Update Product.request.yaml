@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:8080/api/products/3
+method: PUT
+body:
+  type: json
+  content: "  {\r
+
+    \    \"name\": \"ESP32 Development Board\",\r
+
+    \    \"description\": \"WiFi and Bluetooth enabled microcontroller development board\",\r
+
+    \    \"sku\": \"ARD-ESP32-003\",\r
+
+    \    \"price\": 500.00,\r
+
+    \    \"stockQuantity\": 25,\r
+
+    \    \"categoryId\": 1,\r
+
+    \    \"imageUrl\": \"https://example.com/esp32.jpg\"\r
+
+    \  }"
+order: 4000
