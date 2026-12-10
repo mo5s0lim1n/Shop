@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8080/api/users/1
+method: PUT
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \    \"firstName\": \"Ahmed\",\r
+
+    \    \"lastName\": \"Ali\",\r
+
+    \    \"email\": \"ahmed@example.com\",\r
+
+    \    \"phone\": \"01128805839\"\r
+
+    }\r\n"
+order: 4000

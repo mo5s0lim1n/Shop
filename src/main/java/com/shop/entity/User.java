@@ -41,12 +41,12 @@ public class User {
     @Column(name = "role", nullable = false, length = 20)
     private UserRole role = UserRole.CUSTOMER;
 
-//    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
-//    private List<Address> addresses = new ArrayList<>();
-//
-//    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
-//    private Cart cart;
-//
-//    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
-//    private List<Order> orders = new ArrayList<>();
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
+    private List<Address> addresses = new ArrayList<>();
+
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
+    private Cart cart;
+
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
+    private List<Order> orders = new ArrayList<>();
 }
