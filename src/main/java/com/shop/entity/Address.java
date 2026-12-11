@@ -32,6 +32,5 @@ public class Address {
     @Column(name = "apartment_number", length = 30)
     private String apartmentNumber;
 
-    @Column(name = "is_active", nullable = true)
-    private boolean active;
+
 }

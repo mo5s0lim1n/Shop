@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8080/api/users/1/addresses
+method: POST
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \    \"city\": \"Assiut\",\r
+
+    \    \"street\": \"El Gomhoria Street\",\r
+
+    \    \"buildingNumber\": \"10\",\r
+
+    \    \"apartmentNumber\": \"5\"\r
+
+    }\r\n"
+order: 1000

@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8080/api/users/1/addresses/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"city\": \"Cairo\",\r
+
+    \    \"street\": \"Nasr City\",\r
+
+    \    \"buildingNumber\": \"20\",\r
+
+    \    \"apartmentNumber\": \"8\"\r
+
+    }\r\n"
+order: 4000

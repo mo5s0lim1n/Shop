@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8080/api/users/1/addresses?page=0&size=2
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+    disabled: false
+    description: ""
+  - key: size
+    value: "2"
+    disabled: false
+    description: ""
+order: 3000
