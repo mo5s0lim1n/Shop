@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/api/users/1/orders/checkout
+method: POST
+body:
+  type: json
+  content: "{\r\n    \"addressId\": 1\r\n}"
+order: 1000

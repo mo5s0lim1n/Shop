@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/api/users/1/orders?page=0&size=4
+method: GET
+queryParams:
+  page: "0"
+  size: "4"
+order: 3000
