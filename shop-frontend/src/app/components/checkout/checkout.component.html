@@ -1,0 +1,89 @@
+
+<div class="container">
+
+  <h2>Checkout</h2>
+
+  <div *ngIf="loading" class="message">
+    Loading addresses...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!loading">
+
+    <div *ngIf="addresses.length === 0" class="empty-state">
+      <h3>No shipping addresses found</h3>
+      <p>Please add an address before placing your order.</p>
+
+      <button (click)="goToAddresses()">
+        Manage Addresses
+      </button>
+    </div>
+
+    <div *ngIf="addresses.length > 0" class="checkout-content">
+
+      <h3>Select Shipping Address</h3>
+
+      <div class="address-list">
+
+<label
+  class="address-card"
+  *ngFor="let address of addresses"
+  [class.selected]="selectedAddressId === address.id">
+
+  <input
+    type="radio"
+    name="shippingAddress"
+    [value]="address.id"
+    [(ngModel)]="selectedAddressId">
+
+  <div>
+    <strong>{{ address.city }}</strong>
+
+    <p>{{ address.street }}</p>
+
+    <p *ngIf="address.buildingNumber">
+      Building: {{ address.buildingNumber }}
+    </p>
+
+    <p *ngIf="address.apartmentNumber">
+      Apartment: {{ address.apartmentNumber }}
+    </p>
+  </div>
+
+</label>
+
+      </div>
+
+      <div class="actions">
+        <button
+          class="place-order-btn"
+          (click)="placeOrder()"
+          [disabled]="submitting || selectedAddressId === null">
+
+          {{ submitting ? 'Placing Order...' : 'Place Order' }}
+
+        </button>
+
+        <button
+          class="secondary-btn"
+          (click)="goToAddresses()">
+
+          Manage Addresses
+        </button>
+
+        <button
+          class="secondary-btn"
+          (click)="goToCart()">
+
+          Back to Cart
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
