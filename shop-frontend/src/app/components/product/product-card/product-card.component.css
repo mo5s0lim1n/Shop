@@ -57,3 +57,34 @@
 .product-card {
   cursor: pointer;
 }
+
+.add-cart-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #198754;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-cart-button:hover {
+  background-color: #157347;
+}
+
+.add-cart-button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.success {
+  color: green;
+  margin-top: 10px;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}
+

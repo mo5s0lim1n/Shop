@@ -1,4 +1,6 @@
+
 <div class="product-card" [routerLink]="['/products', product.id]">
+
   <img
     [src]="product.imageUrl || 'assets/no-image.png'"
     [alt]="product.name"
@@ -6,13 +8,41 @@
   >
 
   <div class="product-info">
+
     <h3>{{ product.name }}</h3>
+
     <p class="category">{{ product.categoryName }}</p>
+
     <p class="description">{{ product.description }}</p>
 
     <div class="product-footer">
       <span class="price">{{ product.price | currency:'USD' }}</span>
       <span class="stock">Stock: {{ product.stockQuantity }}</span>
     </div>
+
+    <button
+      class="add-cart-button"
+      (click)="addToCart($event)"
+      [disabled]="loading || product.stockQuantity <= 0">
+
+      {{
+        loading
+          ? 'Adding...'
+          : product.stockQuantity <= 0
+            ? 'Out of Stock'
+            : 'Add to Cart'
+      }}
+
+    </button>
+
+    <p *ngIf="successMessage" class="success">
+      {{ successMessage }}
+    </p>
+
+    <p *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
+
   </div>
+
 </div>
