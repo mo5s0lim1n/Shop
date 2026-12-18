@@ -24,6 +24,8 @@ import { UserListComponent } from './components/user-list/user-list.component';
 import { UserDetailsComponent } from './components/user-details/user-details.component';
 import { UserCreateComponent } from './components/user-create/user-create.component';
 import { UserEditComponent } from './components/user-edit/user-edit.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { HomeComponent } from './components/home/home.component';
 
 @NgModule({
   declarations: [
@@ -44,7 +46,9 @@ import { UserEditComponent } from './components/user-edit/user-edit.component';
     UserListComponent,
     UserDetailsComponent,
     UserCreateComponent,
-    UserEditComponent
+    UserEditComponent,
+    NavbarComponent,
+    HomeComponent
   ],
 imports: [
   BrowserModule,

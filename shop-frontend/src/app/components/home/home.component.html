@@ -1,0 +1,36 @@
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>Welcome to ShopSphere</h1>
+    <p>Discover amazing products at great prices.</p>
+    <button routerLink="/products">Shop Now</button>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Our Categories</h2>
+
+  <div class="categories-grid">
+    <div class="category-card" *ngFor="let category of categories">
+      <h3>{{ category.name }}</h3>
+      <button routerLink="/products">Explore</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>Featured Products</h2>
+    <a routerLink="/products">View All</a>
+  </div>
+
+  <p *ngIf="loading">Loading products...</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <div class="products-grid" *ngIf="!loading">
+    <app-product-card
+      *ngFor="let product of products"
+      [product]="product">
+    </app-product-card>
+  </div>
+</section>

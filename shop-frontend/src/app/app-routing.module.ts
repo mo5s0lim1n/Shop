@@ -17,9 +17,9 @@ import { UserListComponent } from './components/user-list/user-list.component';
 import { UserDetailsComponent } from './components/user-details/user-details.component';
 import { UserCreateComponent } from './components/user-create/user-create.component';
 import { UserEditComponent } from './components/user-edit/user-edit.component';
+import { HomeComponent } from './components/home/home.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'products', pathMatch: 'full' },
   { path: 'products', component: ProductListComponent },
   { path: 'products/:id', component: ProductDetailsComponent },
   { path: 'categories', component: CategoryListComponent },
@@ -36,6 +36,7 @@ const routes: Routes = [
   { path: 'users/create', component: UserCreateComponent },
   { path: 'users/:id/edit', component: UserEditComponent },
   { path: 'users/:id', component: UserDetailsComponent },
+  { path: '', component: HomeComponent },
 ];
 
 @NgModule({
