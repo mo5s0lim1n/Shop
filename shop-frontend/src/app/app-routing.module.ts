@@ -13,7 +13,10 @@ import { AddressEditComponent } from './components/address/address-edit/address-
 import { CheckoutComponent } from './components/checkout/checkout.component';
 import { OrderListComponent } from './components/order-list/order-list.component';
 import { OrderDetailsComponent } from './components/order-details/order-details.component';
-
+import { UserListComponent } from './components/user-list/user-list.component';
+import { UserDetailsComponent } from './components/user-details/user-details.component';
+import { UserCreateComponent } from './components/user-create/user-create.component';
+import { UserEditComponent } from './components/user-edit/user-edit.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'products', pathMatch: 'full' },
@@ -27,8 +30,12 @@ const routes: Routes = [
   { path: 'addresses/create', component: AddressCreateComponent },
   { path: 'addresses/:id/edit', component: AddressEditComponent },
   { path: 'checkout', component: CheckoutComponent },
-{ path: 'orders', component: OrderListComponent },
-{ path: 'orders/:id', component: OrderDetailsComponent },
+  { path: 'orders', component: OrderListComponent },
+  { path: 'orders/:id', component: OrderDetailsComponent },
+  { path: 'users', component: UserListComponent },
+  { path: 'users/create', component: UserCreateComponent },
+  { path: 'users/:id/edit', component: UserEditComponent },
+  { path: 'users/:id', component: UserDetailsComponent },
 ];
 
 @NgModule({

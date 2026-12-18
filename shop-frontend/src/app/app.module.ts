@@ -20,6 +20,10 @@ import { AddressEditComponent } from './components/address/address-edit/address-
 import { CheckoutComponent } from './components/checkout/checkout.component';
 import { OrderListComponent } from './components/order-list/order-list.component';
 import { OrderDetailsComponent } from './components/order-details/order-details.component';
+import { UserListComponent } from './components/user-list/user-list.component';
+import { UserDetailsComponent } from './components/user-details/user-details.component';
+import { UserCreateComponent } from './components/user-create/user-create.component';
+import { UserEditComponent } from './components/user-edit/user-edit.component';
 
 @NgModule({
   declarations: [
@@ -36,7 +40,11 @@ import { OrderDetailsComponent } from './components/order-details/order-details.
     AddressEditComponent,
     CheckoutComponent,
     OrderListComponent,
-    OrderDetailsComponent
+    OrderDetailsComponent,
+    UserListComponent,
+    UserDetailsComponent,
+    UserCreateComponent,
+    UserEditComponent
   ],
 imports: [
   BrowserModule,
