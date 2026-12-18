@@ -1,3 +1,4 @@
+
 package com.shop.dto.response;
 
 import java.math.BigDecimal;
@@ -16,7 +17,8 @@ public class ProductResponse {
     private BigDecimal price;
     private Integer stockQuantity;
     private String categoryName;
+    private Long categoryId;
     private String imageUrl;
-
-    // Getters and Setters
+    private boolean active;
 }
+

@@ -1,0 +1,83 @@
+
+<div class="container">
+
+  <h2>Product Management</h2>
+
+  <p>Total Products: {{ totalElements }}</p>
+
+  <button routerLink="/products/create" class="create-btn">
+    Create New Product
+  </button>
+
+  <p *ngIf="successMessage" class="success">
+    {{ successMessage }}
+  </p>
+
+  <p *ngIf="loading">Loading products...</p>
+
+  <p *ngIf="!loading && errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <div *ngIf="!loading && products.length > 0" class="products-list">
+
+    <div class="product-row" *ngFor="let product of products">
+
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p>SKU: {{ product.sku }}</p>
+        <p>Price: {{ product.price }}</p>
+        <p>Stock: {{ product.stockQuantity }}</p>
+        <p>Category: {{ product.categoryName }}</p>
+
+        <span [class.active]="product.active"
+              [class.inactive]="!product.active">
+          {{ product.active ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+
+      <div class="actions">
+        <button (click)="editProduct(product.id)">
+          Edit
+        </button>
+
+        <button
+          *ngIf="product.active"
+          class="deactivate-btn"
+          (click)="deactivateProduct(product)">
+          Deactivate
+        </button>
+
+        <button
+          *ngIf="!product.active"
+          class="activate-btn"
+          (click)="activateProduct(product)">
+          Activate
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <p *ngIf="!loading && products.length === 0">
+    No products found.
+  </p>
+
+  <div class="pagination" *ngIf="totalPages > 0">
+
+    <button (click)="previousPage()" [disabled]="currentPage === 0">
+      Previous
+    </button>
+
+    <span>Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+
+    <button
+      (click)="nextPage()"
+      [disabled]="currentPage >= totalPages - 1">
+      Next
+    </button>
+
+  </div>
+
+</div>

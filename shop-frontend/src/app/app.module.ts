@@ -26,6 +26,9 @@ import { UserCreateComponent } from './components/user-create/user-create.compon
 import { UserEditComponent } from './components/user-edit/user-edit.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HomeComponent } from './components/home/home.component';
+import { ProductManagementComponent } from './components/product/product-management/product-management.component';
+import { ProductCreateComponent } from './components/product/product-create/product-create.component';
+import { ProductEditComponent } from './components/product/product-edit/product-edit.component';
 
 @NgModule({
   declarations: [
@@ -48,7 +51,10 @@ import { HomeComponent } from './components/home/home.component';
     UserCreateComponent,
     UserEditComponent,
     NavbarComponent,
-    HomeComponent
+    HomeComponent,
+    ProductManagementComponent,
+    ProductCreateComponent,
+    ProductEditComponent
   ],
 imports: [
   BrowserModule,

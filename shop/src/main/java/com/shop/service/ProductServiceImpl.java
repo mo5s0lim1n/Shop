@@ -97,7 +97,9 @@ public class ProductServiceImpl implements ProductService {
         response.setPrice(product.getPrice());
         response.setStockQuantity(product.getStockQuantity());
         response.setCategoryName(product.getCategory().getName());
+        response.setCategoryId(product.getCategory().getId());
         response.setImageUrl(product.getImageUrl());
+        response.setActive(product.isActive());
 
         return response;
     }
@@ -162,6 +164,12 @@ public class ProductServiceImpl implements ProductService {
         product.setActive(true);
 
         productRepository.save(product);
+    }
+    @Override
+    public Page<ProductResponse> getAllProductsForManagement(Pageable pageable) {
+
+        return productRepository.findAll(pageable)
+                .map(this::mapToResponse);
     }
 }
 

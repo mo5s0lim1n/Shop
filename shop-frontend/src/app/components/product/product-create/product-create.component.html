@@ -1,0 +1,86 @@
+
+<div class="container">
+
+  <h2>Create New Product</h2>
+
+  <form (ngSubmit)="createProduct()">
+
+    <div>
+      <label>Name</label>
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="product.name"
+        required>
+    </div>
+
+    <div>
+      <label>Description</label>
+      <textarea
+        name="description"
+        [(ngModel)]="product.description">
+      </textarea>
+    </div>
+
+    <div>
+      <label>SKU</label>
+      <input
+        type="text"
+        name="sku"
+        [(ngModel)]="product.sku"
+        required>
+    </div>
+
+    <div>
+      <label>Price</label>
+      <input
+        type="number"
+        name="price"
+        [(ngModel)]="product.price"
+        min="0"
+        required>
+    </div>
+
+    <div>
+      <label>Stock Quantity</label>
+      <input
+        type="number"
+        name="stockQuantity"
+        [(ngModel)]="product.stockQuantity"
+        min="0"
+        required>
+    </div>
+
+    <div>
+      <label>Category ID</label>
+      <input
+        type="number"
+        name="categoryId"
+        [(ngModel)]="product.categoryId"
+        min="1"
+        required>
+    </div>
+
+    <div>
+      <label>Image URL</label>
+      <input
+        type="text"
+        name="imageUrl"
+        [(ngModel)]="product.imageUrl">
+    </div>
+
+    <p *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Creating...' : 'Create Product' }}
+    </button>
+
+    <button type="button" routerLink="/product-management">
+      Cancel
+    </button>
+
+  </form>
+
+</div>

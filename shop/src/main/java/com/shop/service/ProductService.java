@@ -20,5 +20,7 @@ public interface ProductService {
     void deactivateProduct(Long id);
 
     void activateProduct(Long id);
+
+    Page<ProductResponse> getAllProductsForManagement(Pageable pageable);
 }
 

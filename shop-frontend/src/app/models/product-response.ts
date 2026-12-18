@@ -7,5 +7,7 @@ export interface ProductResponse {
   price: number;
   stockQuantity: number;
   categoryName: string;
+  categoryId: number;
   imageUrl: string;
+  active: boolean;
 }

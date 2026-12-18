@@ -63,4 +63,25 @@ export class ProductService {
     );
   }
 
+  getAllProductsForManagement(
+  page: number = 0,
+  size: number = 4
+): Observable<PageResponse<ProductResponse>> {
+
+  const params = new HttpParams()
+    .set('page', page)
+    .set('size', size);
+
+  return this.http.get<PageResponse<ProductResponse>>(
+    `${this.apiUrl}/management`,
+    { params }
+  );
+}
+// Activate Product
+activateProduct(id: number): Observable<void> {
+  return this.http.patch<void>(
+    `${this.apiUrl}/${id}/activate`,
+    null
+  );
+}
 }

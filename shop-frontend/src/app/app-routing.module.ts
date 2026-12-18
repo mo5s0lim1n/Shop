@@ -18,10 +18,16 @@ import { UserDetailsComponent } from './components/user-details/user-details.com
 import { UserCreateComponent } from './components/user-create/user-create.component';
 import { UserEditComponent } from './components/user-edit/user-edit.component';
 import { HomeComponent } from './components/home/home.component';
+import { ProductManagementComponent } from './components/product/product-management/product-management.component';
+import { ProductCreateComponent } from './components/product/product-create/product-create.component';
+import { ProductEditComponent } from './components/product/product-edit/product-edit.component';
 
 const routes: Routes = [
   { path: 'products', component: ProductListComponent },
+  { path: 'products/create', component: ProductCreateComponent },
+  { path: 'products/:id/edit', component: ProductEditComponent },
   { path: 'products/:id', component: ProductDetailsComponent },
+  { path: 'product-management', component: ProductManagementComponent },
   { path: 'categories', component: CategoryListComponent },
   { path: 'categories/create', component: CategoryCreateComponent },
   { path: 'categories/:id/edit', component: CategoryEditComponent },

@@ -85,4 +85,15 @@ public class ProductController {
 
         return ResponseEntity.noContent().build();
     }
+    @GetMapping("/management")
+    public ResponseEntity<Page<ProductResponse>> getAllProductsForManagement(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "4") int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        return ResponseEntity.ok(
+                productService.getAllProductsForManagement(pageable)
+        );
+    }
 }
