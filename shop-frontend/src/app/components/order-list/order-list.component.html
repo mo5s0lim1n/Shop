@@ -1,0 +1,98 @@
+
+<div class="container">
+
+  <div class="header">
+    <h2>My Orders</h2>
+
+    <button class="checkout-btn" (click)="goToCheckout()">
+      New Order
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="message">
+    Loading orders...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!loading && orders.length === 0" class="empty-state">
+    <h3>No orders found</h3>
+    <p>You haven't placed any orders yet.</p>
+    <button (click)="goToCheckout()">Start Shopping</button>
+  </div>
+
+  <div *ngIf="!loading && orders.length > 0">
+
+    <div class="order-card" *ngFor="let order of orders">
+
+      <div class="order-header">
+        <h3>Order #{{ order.id }}</h3>
+
+        <span class="status" [ngClass]="order.status.toLowerCase()">
+          {{ order.status }}
+        </span>
+      </div>
+
+      <div class="order-info">
+        <p>
+          <strong>Recipient:</strong>
+          {{ order.recipientName }}
+        </p>
+
+        <p>
+          <strong>Phone:</strong>
+          {{ order.recipientPhone }}
+        </p>
+
+        <p>
+          <strong>Items:</strong>
+          {{ order.items.length }}
+        </p>
+
+        <p>
+          <strong>Total:</strong>
+          {{ order.totalAmount | currency }}
+        </p>
+      </div>
+
+      <button
+        class="details-btn"
+        (click)="viewDetails(order.id)">
+
+        View Details
+
+      </button>
+
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+
+      <button
+        (click)="previousPage()"
+        [disabled]="currentPage === 0">
+
+        Previous
+      </button>
+
+      <span>
+        Page {{ currentPage + 1 }} of {{ totalPages }}
+      </span>
+
+      <button
+        (click)="nextPage()"
+        [disabled]="currentPage >= totalPages - 1">
+
+        Next
+      </button>
+
+    </div>
+
+    <p class="total-count">
+      Total Orders: {{ totalElements }}
+    </p>
+
+  </div>
+
+</div>

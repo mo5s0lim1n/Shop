@@ -1,0 +1,114 @@
+
+<div class="container">
+
+  <div *ngIf="loading" class="message">
+    Loading order details...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+
+    <button (click)="goToOrders()">
+      Back to Orders
+    </button>
+  </div>
+
+  <div *ngIf="!loading && order">
+
+    <div class="header">
+      <h2>Order #{{ order.id }}</h2>
+
+      <span class="status" [ngClass]="order.status.toLowerCase()">
+        {{ order.status }}
+      </span>
+    </div>
+
+    <section class="section">
+      <h3>Recipient Information</h3>
+
+      <p>
+        <strong>Name:</strong>
+        {{ order.recipientName }}
+      </p>
+
+      <p>
+        <strong>Phone:</strong>
+        {{ order.recipientPhone }}
+      </p>
+    </section>
+
+    <section class="section">
+      <h3>Shipping Address</h3>
+
+      <p>
+        <strong>City:</strong>
+        {{ order.shippingCity }}
+      </p>
+
+      <p>
+        <strong>Street:</strong>
+        {{ order.shippingStreet }}
+      </p>
+
+      <p *ngIf="order.shippingBuilding">
+        <strong>Building:</strong>
+        {{ order.shippingBuilding }}
+      </p>
+
+      <p *ngIf="order.shippingApartment">
+        <strong>Apartment:</strong>
+        {{ order.shippingApartment }}
+      </p>
+    </section>
+
+    <section class="section">
+      <h3>Order Items</h3>
+
+      <div class="item-card" *ngFor="let item of order.items">
+
+        <img
+          *ngIf="item.imageUrl"
+          [src]="item.imageUrl"
+          [alt]="item.productName">
+
+        <div class="item-info">
+
+          <h4>{{ item.productName }}</h4>
+
+          <p>SKU: {{ item.sku }}</p>
+
+          <p>
+            Unit Price:
+            {{ item.unitPrice | currency }}
+          </p>
+
+          <p>
+            Quantity:
+            {{ item.quantity }}
+          </p>
+
+          <p>
+            Subtotal:
+            {{ item.subtotal | currency }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="total-section">
+      <h3>
+        Total Amount:
+        {{ order.totalAmount | currency }}
+      </h3>
+    </section>
+
+    <button class="back-btn" (click)="goToOrders()">
+      Back to My Orders
+    </button>
+
+  </div>
+
+</div>
