@@ -1,0 +1,85 @@
+
+<div class="container">
+
+  <h2>Edit Address</h2>
+
+  <div *ngIf="loading" class="message">
+    Loading address...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <form
+    *ngIf="!loading && addressLoaded"
+    (ngSubmit)="updateAddress()"
+    #addressForm="ngForm">
+
+    <div class="form-group">
+      <label>City *</label>
+
+      <input
+        type="text"
+        name="city"
+        [(ngModel)]="address.city"
+        required
+        maxlength="100">
+    </div>
+
+    <div class="form-group">
+      <label>Street *</label>
+
+      <input
+        type="text"
+        name="street"
+        [(ngModel)]="address.street"
+        required
+        maxlength="255">
+    </div>
+
+    <div class="form-group">
+      <label>Building Number</label>
+
+      <input
+        type="text"
+        name="buildingNumber"
+        [(ngModel)]="address.buildingNumber"
+        maxlength="30">
+    </div>
+
+    <div class="form-group">
+      <label>Apartment Number</label>
+
+      <input
+        type="text"
+        name="apartmentNumber"
+        [(ngModel)]="address.apartmentNumber"
+        maxlength="30">
+    </div>
+
+    <div *ngIf="successMessage" class="success">
+      {{ successMessage }}
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        type="submit"
+        [disabled]="saving || addressForm.invalid">
+        {{ saving ? 'Updating...' : 'Update Address' }}
+      </button>
+
+      <button
+        type="button"
+        class="cancel-button"
+        routerLink="/addresses">
+        Cancel
+      </button>
+
+    </div>
+
+  </form>
+
+</div>
+

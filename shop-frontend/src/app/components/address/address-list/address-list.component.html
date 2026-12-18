@@ -1,0 +1,93 @@
+
+<div class="container">
+
+  <div class="header">
+    <h2>My Addresses</h2>
+
+    <button routerLink="/addresses/create">
+      Add New Address
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="message">
+    Loading addresses...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="success">
+    {{ successMessage }}
+  </div>
+
+  <div
+    *ngIf="!loading && !errorMessage && addresses.length > 0"
+    class="addresses-grid">
+
+    <div class="address-card" *ngFor="let address of addresses">
+
+      <h3>{{ address.city }}</h3>
+
+      <p><strong>Street:</strong> {{ address.street }}</p>
+
+      <p>
+        <strong>Building:</strong>
+        {{ address.buildingNumber || 'N/A' }}
+      </p>
+
+      <p>
+        <strong>Apartment:</strong>
+        {{ address.apartmentNumber || 'N/A' }}
+      </p>
+
+      <div class="card-actions">
+
+        <button
+          class="edit-button"
+          (click)="editAddress(address.id)">
+          Edit
+        </button>
+
+        <button
+          class="delete-button"
+          (click)="deleteAddress(address)">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div
+    *ngIf="!loading && !errorMessage && addresses.length === 0"
+    class="message">
+    No addresses found.
+  </div>
+
+  <div
+    *ngIf="!loading && totalPages > 1"
+    class="pagination">
+
+    <button
+      (click)="previousPage()"
+      [disabled]="currentPage === 0">
+      Previous
+    </button>
+
+    <span>
+      Page {{ currentPage + 1 }} of {{ totalPages }}
+    </span>
+
+    <button
+      (click)="nextPage()"
+      [disabled]="currentPage + 1 >= totalPages">
+      Next
+    </button>
+
+  </div>
+
+</div>
+
