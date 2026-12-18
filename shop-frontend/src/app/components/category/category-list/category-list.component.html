@@ -1,0 +1,66 @@
+
+<div class="container">
+
+  <h2>Categories</h2>
+
+  <button routerLink="/categories/create">
+    Create New Category
+  </button>
+
+  <div *ngIf="loading" class="message">
+    Loading categories...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div
+    *ngIf="!loading && !errorMessage && categories.length > 0"
+    class="categories-grid">
+
+    <div class="category-card" *ngFor="let category of categories">
+
+      <h3>{{ category.name }}</h3>
+
+      <p>
+        {{ category.description || 'No description available' }}
+      </p>
+
+      <span
+        [class.active]="category.active"
+        [class.inactive]="!category.active">
+
+        {{ category.active ? 'Active' : 'Inactive' }}
+
+      </span>
+
+<div class="card-actions">
+
+  <button
+    [routerLink]="['/categories', category.id, 'edit']"
+    [disabled]="!category.active">
+    Edit
+  </button>
+
+  <button
+    (click)="deactivateCategory(category.id)"
+    [disabled]="!category.active">
+    Deactivate
+  </button>
+
+</div>
+
+    </div>
+
+  </div>
+
+  <div
+    *ngIf="!loading && !errorMessage && categories.length === 0"
+    class="message">
+
+    No categories found.
+
+  </div>
+
+</div>

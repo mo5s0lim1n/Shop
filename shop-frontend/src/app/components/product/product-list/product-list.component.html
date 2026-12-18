@@ -1,0 +1,67 @@
+
+<div class="container">
+
+  <h2 class="page-title">Our Products</h2>
+
+  <p class="total-products">
+    Total Products: {{ totalElements }}
+  </p>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Loading products...
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!loading && errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Products -->
+  <div
+    *ngIf="!loading && !errorMessage && products.length > 0"
+    class="products-grid"
+  >
+
+    <app-product-card
+      *ngFor="let product of products"
+      [product]="product">
+    </app-product-card>
+
+  </div>
+
+  <!-- Empty -->
+  <div
+    *ngIf="!loading && !errorMessage && products.length === 0"
+    class="empty"
+  >
+    No products found.
+  </div>
+
+  <!-- Pagination -->
+  <div
+    *ngIf="!loading && totalPages > 0"
+    class="pagination"
+  >
+
+    <button
+      (click)="previousPage()"
+      [disabled]="currentPage === 0"
+    >
+      Previous
+    </button>
+
+    <span>
+      Page {{ currentPage + 1 }} of {{ totalPages }}
+    </span>
+
+    <button
+      (click)="nextPage()"
+      [disabled]="currentPage >= totalPages - 1"
+    >
+      Next
+    </button>
+
+  </div>
+
+</div>
