@@ -6,6 +6,13 @@ import { ProductDetailsComponent } from './components/product/product-details/pr
 import { CategoryListComponent } from './components/category/category-list/category-list.component';
 import { CategoryCreateComponent } from './components/category/category-create/category-create.component';
 import { CategoryEditComponent } from './components/category/category-edit/category-edit.component';
+import { CartComponent } from './components/cart/cart/cart.component';
+import { AddressListComponent } from './components/address/address-list/address-list.component';
+import { AddressCreateComponent } from './components/address/address-create/address-create.component';
+import { AddressEditComponent } from './components/address/address-edit/address-edit.component';
+import { CheckoutComponent } from './components/checkout/checkout.component';
+import { OrderListComponent } from './components/order-list/order-list.component';
+import { OrderDetailsComponent } from './components/order-details/order-details.component';
 
 
 const routes: Routes = [
@@ -14,7 +21,14 @@ const routes: Routes = [
   { path: 'products/:id', component: ProductDetailsComponent },
   { path: 'categories', component: CategoryListComponent },
   { path: 'categories/create', component: CategoryCreateComponent },
-  { path: 'categories/:id/edit', component: CategoryEditComponent }
+  { path: 'categories/:id/edit', component: CategoryEditComponent },
+  { path: 'cart', component: CartComponent },
+  { path: 'addresses', component: AddressListComponent },
+  { path: 'addresses/create', component: AddressCreateComponent },
+  { path: 'addresses/:id/edit', component: AddressEditComponent },
+  { path: 'checkout', component: CheckoutComponent },
+{ path: 'orders', component: OrderListComponent },
+{ path: 'orders/:id', component: OrderDetailsComponent },
 ];
 
 @NgModule({
