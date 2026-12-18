@@ -21,8 +21,10 @@ import { HomeComponent } from './components/home/home.component';
 import { ProductManagementComponent } from './components/product/product-management/product-management.component';
 import { ProductCreateComponent } from './components/product/product-create/product-create.component';
 import { ProductEditComponent } from './components/product/product-edit/product-edit.component';
+import { LoginComponent } from './components/auth/login/login.component';
 
 const routes: Routes = [
+  { path: 'login', component: LoginComponent },
   { path: 'products', component: ProductListComponent },
   { path: 'products/create', component: ProductCreateComponent },
   { path: 'products/:id/edit', component: ProductEditComponent },

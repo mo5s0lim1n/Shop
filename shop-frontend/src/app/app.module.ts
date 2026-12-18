@@ -29,6 +29,9 @@ import { HomeComponent } from './components/home/home.component';
 import { ProductManagementComponent } from './components/product/product-management/product-management.component';
 import { ProductCreateComponent } from './components/product/product-create/product-create.component';
 import { ProductEditComponent } from './components/product/product-edit/product-edit.component';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { LoginComponent } from './components/auth/login/login.component';
 
 @NgModule({
   declarations: [
@@ -54,7 +57,8 @@ import { ProductEditComponent } from './components/product/product-edit/product-
     HomeComponent,
     ProductManagementComponent,
     ProductCreateComponent,
-    ProductEditComponent
+    ProductEditComponent,
+    LoginComponent
   ],
 imports: [
   BrowserModule,
@@ -62,7 +66,13 @@ imports: [
   HttpClientModule,
   FormsModule
 ],
-  providers: [],
+  providers: [
+  {
+    provide: HTTP_INTERCEPTORS,
+    useClass: AuthInterceptor,
+    multi: true
+  }
+],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
