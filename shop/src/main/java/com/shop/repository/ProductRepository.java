@@ -4,7 +4,8 @@ import com.shop.entity.Product;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.springframework.data.jpa.repository.JpaRepository;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
@@ -37,4 +38,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             @Param("productId") Long productId
     );
 
+    Page<Product> findByActiveTrue(Pageable pageable);
+
+    Optional<Product> findByIdAndActiveTrue(Long id);
 }

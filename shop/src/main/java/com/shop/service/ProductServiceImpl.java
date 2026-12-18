@@ -71,7 +71,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public ProductResponse getProductById(Long id) {
 
-        Product product = productRepository.findById(id)
+        Product product = productRepository.findByIdAndActiveTrue(id)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Product not found")
                 );
@@ -82,7 +82,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public Page<ProductResponse> getAllProducts(Pageable pageable) {
 
-        return productRepository.findAll(pageable)
+        return productRepository.findByActiveTrue(pageable)
                 .map(this::mapToResponse);
     }
 
@@ -147,6 +147,19 @@ public class ProductServiceImpl implements ProductService {
                 );
 
         product.setActive(false);
+
+        productRepository.save(product);
+    }
+
+    @Override
+    public void activateProduct(Long id) {
+
+        Product product = productRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Product not found")
+                );
+
+        product.setActive(true);
 
         productRepository.save(product);
     }
